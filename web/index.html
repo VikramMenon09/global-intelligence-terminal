@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Intelligence Terminal</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="js/theme-init.js"></script>
+<link rel="preload" href="css/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="topbar" class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">GIT</span><span class="brand-name">Global Intelligence Terminal</span></div>
+  <nav id="nav" class="nav" aria-label="Views">
+    <a href="#/events" data-view="events">Events</a>
+    <a href="#/sources" data-view="sources">Sources</a>
+    <a href="#/documents" data-view="documents">Documents</a>
+  </nav>
+  <form id="search-form" class="search" role="search">
+    <label class="sr-only" for="search">Search events and documents</label>
+    <input id="search" type="search" placeholder="Search   /" autocomplete="off" spellcheck="false">
+  </form>
+  <div class="tb-right">
+    <time id="clock" class="clock" aria-label="UTC clock">--:--:-- UTC</time>
+    <div id="ingest" class="ingest" aria-live="off"></div>
+    <button id="btn-refresh" class="btn" type="button" title="Run an ingest now">Refresh</button>
+    <button id="btn-more" class="btn only-mobile" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="tb-menu">More</button>
+    <div id="tb-menu" class="tb-menu">
+      <button id="btn-theme" class="btn" type="button" aria-pressed="true" title="Switch to dark theme">Theme: light</button>
+      <button id="btn-settings" class="btn" type="button" title="Settings">Settings</button>
+      <button id="btn-help" class="btn" type="button" title="Keyboard shortcuts (?)" aria-label="Help and keyboard shortcuts">Help ?</button>
+    </div>
+  </div>
+</header>
+
+<div id="notices" class="notices"></div>
+
+<main id="main" tabindex="-1">
+  <section id="view-events" class="events-view" aria-label="Events">
+    <aside id="left" class="left" aria-label="Event list and filters">
+      <div class="left-head">
+        <button id="btn-filters" class="btn only-mobile" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+        <button id="btn-map-toggle" class="btn only-mobile" type="button" aria-expanded="false" aria-controls="map-panel">Map</button>
+        <span id="list-count" class="list-count" aria-live="polite"></span>
+        <span class="export">
+          <span class="muted">Export</span>
+          <a id="exp-csv" class="btn" href="/api/events/export?format=csv" download>CSV</a>
+          <a id="exp-json" class="btn" href="/api/events/export?format=json" download>JSON</a>
+        </span>
+      </div>
+      <div id="filters" class="filters" aria-label="Filters"></div>
+      <div id="list" class="list-wrap"></div>
+    </aside>
+
+    <section id="right" class="right" aria-label="Map and event detail">
+      <div id="map-panel" class="map-panel"></div>
+      <div id="detail" class="detail" tabindex="-1" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section id="view-other" class="other-view" hidden></section>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<dialog id="dlg-help" aria-labelledby="help-title">
+  <form method="dialog" class="dlg-inner">
+    <div class="dlg-head"><h2 id="help-title">Keyboard shortcuts</h2><button class="btn" value="close">Close</button></div>
+    <table class="kbd-table">
+      <caption class="sr-only">Keyboard shortcuts</caption>
+      <tbody>
+        <tr><th scope="row"><kbd>/</kbd></th><td>Focus search</td></tr>
+        <tr><th scope="row"><kbd>j</kbd> <kbd>k</kbd></th><td>Next / previous event</td></tr>
+        <tr><th scope="row"><kbd>Enter</kbd></th><td>Open the selected event (full screen on phones)</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>e</kbd></th><td>Go to Events</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>s</kbd></th><td>Go to Sources</td></tr>
+        <tr><th scope="row"><kbd>g</kbd> <kbd>d</kbd></th><td>Go to Documents</td></tr>
+        <tr><th scope="row"><kbd>?</kbd></th><td>Show this help</td></tr>
+        <tr><th scope="row"><kbd>Esc</kbd></th><td>Close dialog, leave search, close filters</td></tr>
+      </tbody>
+    </table>
+    <h3>Reading the data</h3>
+    <dl class="defs" id="help-defs"></dl>
+  </form>
+</dialog>
+
+<dialog id="dlg-settings" aria-labelledby="settings-title"></dialog>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
